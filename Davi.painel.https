@@ -1,2 +1,197 @@
-# Davi-painel
-Isso e um painel de ff
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Davi Painéis FF</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Courier New", monospace;
+    background: black;
+    color: #00ff00;
+    overflow: hidden;
+}
+
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* LOGIN */
+#loginBox {
+    background: #050505;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 30px #00ff00;
+    text-align: center;
+}
+
+input {
+    display: block;
+    margin: 10px auto;
+    padding: 10px;
+    width: 200px;
+    background: black;
+    color: #0f0;
+    border: 1px solid #0f0;
+}
+
+button {
+    padding: 10px 20px;
+    background: #0f0;
+    border: none;
+    cursor: pointer;
+}
+
+/* PAINEL */
+#painel {
+    display: none;
+    text-align: center;
+}
+
+/* OPÇÕES */
+.opcao {
+    margin: 10px;
+}
+
+/* BARRA */
+#barra {
+    width: 300px;
+    height: 20px;
+    border: 1px solid #0f0;
+    margin: 20px auto;
+}
+
+#progresso {
+    height: 100%;
+    width: 0%;
+    background: #0f0;
+}
+
+/* LOG */
+#log {
+    height: 150px;
+    overflow-y: auto;
+    font-size: 12px;
+    text-align: left;
+    margin-top: 10px;
+}
+
+/* TREMER */
+@keyframes tremer {
+    0% { transform: translate(0px); }
+    25% { transform: translate(2px); }
+    50% { transform: translate(-2px); }
+    75% { transform: translate(2px); }
+    100% { transform: translate(0px); }
+}
+.treme {
+    animation: tremer 0.1s infinite;
+}
+</style>
+</head>
+<body>
+
+<div class="center">
+<div id="loginBox">
+    <h2>Davi Painéis FF</h2>
+    <input id="login" placeholder="Login">
+    <input id="senha" type="password" placeholder="Senha">
+    <button onclick="entrar()">Entrar</button>
+    <p id="erro" style="color:red;"></p>
+</div>
+
+<div id="painel">
+    <h1>Davi Painéis FF</h1>
+
+    <div class="opcao">
+        <label><input type="checkbox" id="fullred"> Full Vermelho (anti-ban)</label>
+    </div>
+
+    <div class="opcao">
+        <label>Aim FOV: <span id="fovValor">100</span></label><br>
+        <input type="range" min="1" max="1000" value="100" id="fov" 
+        oninput="fovValor.innerText = this.value">
+    </div>
+
+    <button onclick="injetar()">Ativar (100 HS)</button>
+
+    <div id="barra"><div id="progresso"></div></div>
+    <div id="status"></div>
+    <div id="log"></div>
+</div>
+</div>
+
+<script>
+function entrar() {
+    if (login.value === "1" && senha.value === "0") {
+        loginBox.style.display = "none";
+        painel.style.display = "block";
+    } else {
+        erro.innerText = "botou errado otário";
+    }
+}
+
+function logMsg(msg) {
+    let linha = document.createElement("div");
+    linha.innerHTML = "> " + msg;
+    log.appendChild(linha);
+    log.scrollTop = log.scrollHeight;
+}
+
+function injetar() {
+    let progresso = document.getElementById("progresso");
+    let status = document.getElementById("status");
+
+    let fov = document.getElementById("fov").value;
+    let red = document.getElementById("fullred").checked;
+
+    status.innerText = "Inicializando...";
+
+    logMsg("Detectando dispositivo...");
+    logMsg("Sistema: Android");
+
+    setTimeout(() => {
+        logMsg("Configurações selecionadas:");
+        logMsg("Aim FOV: " + fov);
+        logMsg("Full Vermelho: " + (red ? "ON" : "OFF"));
+    }, 1000);
+
+    setTimeout(() => {
+        logMsg("ERRO: Anti-cheat detectado!");
+        document.body.classList.add("treme");
+    }, 2000);
+
+    setTimeout(() => {
+        document.body.classList.remove("treme");
+        logMsg("Bypass concluído ✓");
+    }, 4000);
+
+    let width = 0;
+    let interval = setInterval(() => {
+        if (width >= 100) {
+            clearInterval(interval);
+            status.innerText = "Injetando no Free Fire...";
+
+            setTimeout(() => {
+                status.innerText = "Injetado com sucesso ✓";
+                logMsg("Abrindo Free Fire...");
+            }, 10000);
+
+        } else {
+            width++;
+            progresso.style.width = width + "%";
+
+            if (width % 20 === 0) {
+                logMsg("Carregando módulo " + width + "%");
+            }
+        }
+    }, 60);
+}
+</script>
+
+</body>
+</html>
